@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Portal — VEYDRIS GLOBAL VENTURES (Demo)</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- ==================== LOGIN VIEW ==================== -->
+  <div id="view-auth" class="auth-page" style="display:none">
+    <div class="container auth-top">
+      <a class="brand" href="index.html" style="display:inline-flex;align-items:center;gap:12px">
+        <img src="assets/img/logo.svg" alt="Logo" style="width:38px">
+        <span class="brand-text">
+          <span class="name" style="color:#fff;font-weight:800;letter-spacing:2.5px;font-size:15px">VEYDRIS</span><br>
+          <span class="sub" style="color:var(--gold);font-size:9px;letter-spacing:3.4px">GLOBAL VENTURES</span>
+        </span>
+      </a>
+    </div>
+    <div class="auth-main">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <img src="assets/img/logo.svg" alt="VEYDRIS logo">
+          <span class="name">VEYDRIS GLOBAL VENTURES</span>
+          <span class="sub">Client Portal · USD</span>
+        </div>
+        <h2>Welcome back</h2>
+        <p class="p">Sign in to view your USD account.</p>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="login-email">Email address</label>
+            <input class="input" type="email" id="login-email" placeholder="you@example.com" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input class="input" type="password" id="login-password" placeholder="••••••••" autocomplete="current-password" required>
+          </div>
+          <div class="error-text" id="login-error"></div>
+          <button class="btn btn-gold btn-block" type="submit">Sign In</button>
+        </form>
+        <div class="auth-hint">
+          <strong>New client?</strong> Use the private invite link sent to you by the bank to set your password.<br><br>
+          <strong>Demo client</strong> — email: <strong>demo@client.com</strong> · password: <strong>demo123</strong>
+        </div>
+        <div class="auth-back"><a href="index.html">← Back to main website</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INVITE VIEW (set password) ==================== -->
+  <div id="view-invite" class="auth-page" style="display:none">
+    <div class="container auth-top">
+      <a class="brand" href="index.html" style="display:inline-flex;align-items:center;gap:12px">
+        <img src="assets/img/logo.svg" alt="Logo" style="width:38px">
+        <span class="brand-text">
+          <span class="name" style="color:#fff;font-weight:800;letter-spacing:2.5px;font-size:15px">VEYDRIS</span><br>
+          <span class="sub" style="color:var(--gold);font-size:9px;letter-spacing:3.4px">GLOBAL VENTURES</span>
+        </span>
+      </a>
+    </div>
+    <div class="auth-main">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <img src="assets/img/logo.svg" alt="VEYDRIS logo">
+          <span class="name">VEYDRIS GLOBAL VENTURES</span>
+          <span class="sub">Activate Your Client Portal</span>
+        </div>
+        <div id="invite-valid">
+          <h2 id="invite-heading">Welcome!</h2>
+          <p class="p">You have been invited to open your USD account portal.<br>Choose a password to activate it.</p>
+          <form id="invite-form" novalidate>
+            <div class="field">
+              <label for="invite-pw">Choose a password *</label>
+              <input class="input" type="password" id="invite-pw" autocomplete="new-password" placeholder="Minimum 6 characters" required>
+            </div>
+            <div class="field">
+              <label for="invite-pw2">Confirm password *</label>
+              <input class="input" type="password" id="invite-pw2" autocomplete="new-password" placeholder="Repeat password" required>
+            </div>
+            <div class="error-text" id="invite-error"></div>
+            <button class="btn btn-gold btn-block" type="submit">Activate My Portal</button>
+          </form>
+        </div>
+        <div id="invite-invalid" style="display:none">
+          <h2>Link not valid</h2>
+          <p class="p" id="invite-invalid-msg">This invite link is not valid.</p>
+          <a class="btn btn-navy btn-block" href="#" id="invite-goto-login">Go to login</a>
+        </div>
+        <div class="auth-back"><a href="index.html">← Back to main website</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CLIENT APP VIEW ==================== -->
+  <div id="view-app" style="display:none">
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="portal.html">
+          <img src="assets/img/logo.svg" alt="Logo">
+          <span class="brand-text">
+            <span class="name">VEYDRIS</span><br>
+            <span class="sub">Global Ventures</span>
+          </span>
+        </a>
+        <div class="nav-cta">
+          <span class="demo-chip">DEMO</span>
+          <span class="user-chip" style="color:#C9D4E5">
+            <span class="avatar" id="p-avatar">CL</span>
+            <span id="p-name-chip">Client</span>
+          </span>
+          <button class="btn btn-ghost-light btn-sm" id="btn-logout">Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="demo-banner">DEMO ENVIRONMENT — fictional bank, simulated USD balances. Not a real financial institution.</div>
+
+    <div class="container portal-tabs" id="portal-nav-links" style="padding:18px 0 0;max-width:1000px">
+      <a href="#" data-tab="overview" class="active">Overview</a>
+      <a href="#" data-tab="transactions">Transactions</a>
+      <a href="#" data-tab="profile">Profile</a>
+    </div>
+
+    <div class="container" style="padding:18px 0 60px;max-width:1000px">
+
+      <!-- ===== TAB: OVERVIEW ===== -->
+      <section id="tab-overview">
+        <h1 style="font-size:22px;color:var(--navy-800);margin-bottom:16px" id="greeting">Good day</h1>
+
+        <div class="balance-hero">
+          <div class="lbl">Available Balance · US Dollars</div>
+          <div class="amount" id="p-balance">$0.00</div>
+          <div class="acct">USD Account <span id="p-account">VG …</span> &nbsp;·&nbsp; <span id="p-status"></span></div>
+          <div class="actions">
+            <button class="btn btn-gold" id="btn-deposit">＋ Deposit (demo)</button>
+            <button class="btn btn-ghost-light" id="btn-withdraw">− Withdraw (demo)</button>
+          </div>
+        </div>
+
+        <div class="mini-grid">
+          <div class="stat-card"><div class="lbl">Total Credited</div><div class="val" id="p-credits">$0.00</div><div class="sub">USD, lifetime</div></div>
+          <div class="stat-card"><div class="lbl">Total Withdrawn</div><div class="val" id="p-debits">$0.00</div><div class="sub">USD, lifetime</div></div>
+          <div class="stat-card gold"><div class="lbl">Transactions</div><div class="val" id="p-txcount">0</div><div class="sub">On this account</div></div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="card card-pad">
+            <div class="card-title">
+              Recent activity
+              <a href="#" data-tab="transactions" style="font-size:13px;color:var(--gold-dark);font-weight:700">View all →</a>
+            </div>
+            <div class="table-wrap">
+              <table class="table" style="min-width:420px">
+                <thead><tr><th>Date</th><th>Description</th><th style="text-align:right">Amount (USD)</th></tr></thead>
+                <tbody id="recent-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card card-pad">
+            <div class="card-title">📣 Bank announcements</div>
+            <div class="ann-list" id="ann-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TAB: TRANSACTIONS ===== -->
+      <section id="tab-transactions" style="display:none">
+        <div class="card card-pad">
+          <div class="card-title">
+            Account statement
+            <button class="btn btn-navy btn-sm" id="btn-export">⬇ Download CSV statement</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Date</th><th>Reference</th><th>Type</th><th>Description</th><th>Status</th><th style="text-align:right">Amount (USD)</th></tr></thead>
+              <tbody id="all-tx-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TAB: PROFILE ===== -->
+      <section id="tab-profile" style="display:none">
+        <div class="dash-grid">
+          <div class="card card-pad">
+            <div class="card-title">My details</div>
+            <form id="profile-form" novalidate>
+              <div class="field">
+                <label for="prof-name">Full name</label>
+                <input class="input" id="prof-name" required>
+              </div>
+              <div class="field">
+                <label for="prof-email">Email address</label>
+                <input class="input" type="email" id="prof-email" readonly style="background:#F8FAFD">
+                <div class="hint">Contact the bank to change your login email.</div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="prof-phone">Phone</label>
+                  <input class="input" id="prof-phone">
+                </div>
+                <div class="field">
+                  <label for="prof-country">Country</label>
+                  <input class="input" id="prof-country">
+                </div>
+              </div>
+              <div class="field">
+                <label>Account number (USD)</label>
+                <input class="input" id="prof-account" readonly style="background:#F8FAFD">
+              </div>
+              <div class="field">
+                <label>Client since</label>
+                <input class="input" id="prof-joined" readonly style="background:#F8FAFD">
+              </div>
+              <div class="error-text" id="profile-error"></div>
+              <button class="btn btn-gold" type="submit">Save changes</button>
+            </form>
+          </div>
+          <div class="card card-pad">
+            <div class="card-title">Change password</div>
+            <form id="pw-form" novalidate>
+              <div class="field">
+                <label for="prof-pw-current">Current password</label>
+                <input class="input" type="password" id="prof-pw-current" autocomplete="current-password">
+              </div>
+              <div class="field">
+                <label for="prof-pw-new">New password</label>
+                <input class="input" type="password" id="prof-pw-new" autocomplete="new-password" placeholder="Minimum 6 characters">
+              </div>
+              <div class="field">
+                <label for="prof-pw-confirm">Confirm new password</label>
+                <input class="input" type="password" id="prof-pw-confirm" autocomplete="new-password">
+              </div>
+              <div class="error-text" id="pw-error"></div>
+              <button class="btn btn-navy" type="submit">Update password</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Deposit / Withdraw modal -->
+  <div class="modal-overlay" id="modal-tx">
+    <div class="modal">
+      <div class="modal-head"><h3 id="tx-title">Deposit</h3><button class="modal-close" data-close="modal-tx">×</button></div>
+      <form id="tx-form" novalidate>
+        <div class="modal-body">
+          <p class="hint" style="margin-bottom:14px">Demo transaction — funds are simulated and credited instantly to your USD account.</p>
+          <div class="field">
+            <label for="tx-amount">Amount (USD) *</label>
+            <input class="input" type="number" id="tx-amount" min="0.01" step="0.01" placeholder="0.00" required>
+          </div>
+          <div class="field">
+            <label for="tx-note">Description</label>
+            <input class="input" id="tx-note" placeholder="e.g. Cash deposit, transfer…">
+          </div>
+          <div class="error-text" id="tx-error"></div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-outline" type="button" data-close="modal-tx">Cancel</button>
+          <button class="btn btn-gold" type="submit" id="tx-submit">Confirm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toasts"></div>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/portal.js"></script>
+</body>
+</html>

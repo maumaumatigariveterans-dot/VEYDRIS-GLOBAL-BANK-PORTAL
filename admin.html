@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator Portal — VEYDRIS GLOBAL VENTURES (Demo)</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- ==================== LOGIN VIEW ==================== -->
+  <div id="view-auth" class="auth-page" style="display:none">
+    <div class="container auth-top">
+      <a class="brand" href="index.html" style="display:inline-flex;align-items:center;gap:12px">
+        <img src="assets/img/logo.svg" alt="Logo" style="width:38px">
+        <span class="brand-text">
+          <span class="name" style="color:#fff;font-weight:800;letter-spacing:2.5px;font-size:15px">VEYDRIS</span><br>
+          <span class="sub" style="color:var(--gold);font-size:9px;letter-spacing:3.4px">GLOBAL VENTURES</span>
+        </span>
+      </a>
+    </div>
+    <div class="auth-main">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <img src="assets/img/logo.svg" alt="VEYDRIS logo">
+          <span class="name">VEYDRIS GLOBAL VENTURES</span>
+          <span class="sub">Administrator Portal</span>
+        </div>
+        <h2>Staff sign in</h2>
+        <p class="p">Authorized bank personnel only.</p>
+        <form id="admin-login-form" novalidate>
+          <div class="field">
+            <label for="admin-email">Administrator email</label>
+            <input class="input" type="email" id="admin-email" placeholder="admin@veydris.co.uk" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="admin-password">Password</label>
+            <input class="input" type="password" id="admin-password" placeholder="••••••••" autocomplete="current-password" required>
+          </div>
+          <div class="error-text" id="admin-login-error"></div>
+          <button class="btn btn-gold btn-block" type="submit">Sign In</button>
+        </form>
+        <div class="auth-hint">
+          <strong>Demo credentials</strong><br>
+          Email: <strong>admin@veydris.co.uk</strong><br>
+          Password: <strong>admin123</strong>
+        </div>
+        <div class="auth-back"><a href="index.html">← Back to main website</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APP VIEW ==================== -->
+  <div id="view-app" class="app-shell" style="display:none">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <img src="assets/img/logo.svg" alt="Logo">
+        <span class="brand-txt">
+          <span class="name">VEYDRIS</span><br>
+          <span class="sub">Global Ventures</span>
+        </span>
+      </div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-tab="dashboard">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg>
+          <span class="txt">Dashboard</span>
+        </button>
+        <button class="nav-item" data-tab="clients">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 4.6a3.5 3.5 0 010 6.8M17.4 15.2c2.2.5 3.6 2 4.1 4.3"/></svg>
+          <span class="txt">Clients</span>
+        </button>
+        <button class="nav-item" data-tab="transactions">
+          <svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>
+          <span class="txt">Transactions</span>
+        </button>
+        <button class="nav-item" data-tab="announcements">
+          <svg viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 001 1h2l5 4V5L7 9H5a1 1 0 00-1 1zM16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>
+          <span class="txt">Announcements</span>
+        </button>
+        <button class="nav-item" data-tab="settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.5-2-3.5-2.4 1a7 7 0 00-2-1.2L14 3h-4l-.5 2.6a7 7 0 00-2 1.2l-2.4-1-2 3.5 2 1.5a7 7 0 000 2.4l-2 1.5 2 3.5 2.4-1a7 7 0 002 1.2L10 21h4l.5-2.6a7 7 0 002-1.2l2.4 1 2-3.5-2-1.5c.07-.4.1-.8.1-1.2z"/></svg>
+          <span class="txt">Settings</span>
+        </button>
+      </nav>
+      <div class="side-foot">VEYDRIS GLOBAL VENTURES<br>Admin Portal · Demo</div>
+    </aside>
+
+    <div class="main">
+      <div class="demo-banner">DEMO ENVIRONMENT — fictional bank, simulated USD balances. Not a real financial institution.</div>
+      <div class="topbar">
+        <h1 id="topbar-title">Dashboard</h1>
+        <span class="demo-chip dark">DEMO</span>
+        <div class="user-chip">
+          <span class="avatar" id="admin-avatar">AD</span>
+          <span id="admin-email-label">admin@veydris.co.uk</span>
+          <button class="btn btn-outline btn-sm" id="btn-logout">Log out</button>
+        </div>
+      </div>
+
+      <div class="content">
+
+        <!-- ========== TAB: DASHBOARD ========== -->
+        <section id="tab-dashboard">
+          <div class="stat-grid">
+            <div class="stat-card"><div class="lbl">Total Clients</div><div class="val" id="stat-clients">0</div><div class="sub" id="stat-active-sub">—</div></div>
+            <div class="stat-card gold"><div class="lbl">Total Held (USD)</div><div class="val" id="stat-held">$0.00</div><div class="sub">Across all client accounts</div></div>
+            <div class="stat-card"><div class="lbl">Total Credited (USD)</div><div class="val" id="stat-credited">$0.00</div><div class="sub">Deposits &amp; credits</div></div>
+            <div class="stat-card"><div class="lbl">Total Withdrawn (USD)</div><div class="val" id="stat-withdrawn">$0.00</div><div class="sub" id="stat-tx-count">—</div></div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="card card-pad">
+              <div class="card-title">Credits received — last 7 days</div>
+              <div class="chart-wrap"><canvas id="chart-7d" height="190"></canvas></div>
+            </div>
+            <div class="card card-pad">
+              <div class="card-title">Quick actions</div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <button class="btn btn-gold" id="qa-add-client">＋ Add New Client</button>
+                <button class="btn btn-navy" id="qa-new-credit">💵 Credit a Client Account</button>
+                <button class="btn btn-outline" id="qa-new-ann">📣 Post an Announcement</button>
+              </div>
+              <div class="hint" style="margin-top:14px">
+                After adding a client, copy their invite link and send it to them.
+                They open it, set a password, and their portal is live.
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-pad" style="margin-top:20px">
+            <div class="card-title">Recent transactions</div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Date</th><th>Reference</th><th>Client</th><th>Type</th><th>Description</th><th style="text-align:right">Amount (USD)</th></tr></thead>
+                <tbody id="recent-tx-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== TAB: CLIENTS ========== -->
+        <section id="tab-clients" style="display:none">
+          <div class="toolbar">
+            <input class="input search" id="client-search" type="search" placeholder="Search by name, email or account number…">
+            <div class="grow"></div>
+            <button class="btn btn-gold" id="btn-add-client">＋ Add Client</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Client</th><th>Account (USD)</th><th style="text-align:right">Balance</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
+              <tbody id="client-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========== TAB: TRANSACTIONS ========== -->
+        <section id="tab-transactions" style="display:none">
+          <div class="toolbar">
+            <select class="select" id="tx-client-filter"><option value="all">All clients</option></select>
+            <select class="select" id="tx-type-filter">
+              <option value="all">All types</option>
+              <option value="credit">Credits (bank → client)</option>
+              <option value="deposit">Deposits</option>
+              <option value="withdrawal">Withdrawals</option>
+            </select>
+            <div class="grow"></div>
+            <button class="btn btn-navy" id="btn-new-credit">💵 New Credit</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Date</th><th>Reference</th><th>Client</th><th>Type</th><th>Description</th><th>Status</th><th style="text-align:right">Amount (USD)</th></tr></thead>
+              <tbody id="tx-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========== TAB: ANNOUNCEMENTS ========== -->
+        <section id="tab-announcements" style="display:none">
+          <div class="dash-grid">
+            <div class="card card-pad">
+              <div class="card-title">Posted announcements <span class="badge badge-gray">visible to all clients</span></div>
+              <div class="ann-list" id="ann-list"></div>
+            </div>
+            <div class="card card-pad">
+              <div class="card-title">Post new announcement</div>
+              <form id="ann-form" novalidate>
+                <div class="field">
+                  <label for="ann-title">Title</label>
+                  <input class="input" id="ann-title" placeholder="e.g. New USD transfer hours" required>
+                </div>
+                <div class="field">
+                  <label for="ann-body">Message</label>
+                  <textarea class="textarea" id="ann-body" placeholder="Write the announcement clients will see in their portal…" required></textarea>
+                </div>
+                <button class="btn btn-gold btn-block" type="submit">📣 Publish</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== TAB: SETTINGS ========== -->
+        <section id="tab-settings" style="display:none">
+          <div class="dash-grid">
+            <div class="card card-pad">
+              <div class="card-title">Administrator account</div>
+              <form id="settings-form" novalidate>
+                <div class="field">
+                  <label for="set-email">Administrator email</label>
+                  <input class="input" type="email" id="set-email" required>
+                </div>
+                <div class="field">
+                  <label for="set-new-pw">New password <span style="font-weight:400;color:var(--muted)">(leave blank to keep current)</span></label>
+                  <input class="input" type="password" id="set-new-pw" autocomplete="new-password" placeholder="Minimum 6 characters">
+                </div>
+                <div class="error-text" id="settings-error"></div>
+                <button class="btn btn-navy" type="submit">Save changes</button>
+              </form>
+            </div>
+            <div class="card card-pad">
+              <div class="card-title">Bank information</div>
+              <div class="info-grid" style="grid-template-columns:1fr">
+                <div class="item"><div class="k">Bank name</div><div class="v">VEYDRIS GLOBAL VENTURES</div></div>
+                <div class="item"><div class="k">Headquarters</div><div class="v">United Kingdom</div></div>
+                <div class="item"><div class="k">Account currency</div><div class="v">US Dollar (USD)</div></div>
+                <div class="item"><div class="k">Environment</div><div class="v"><span class="badge badge-gold">DEMO — simulated funds</span></div></div>
+              </div>
+              <div class="card-title" style="margin-top:22px;color:var(--red)">Danger zone</div>
+              <p class="hint" style="margin-bottom:12px">Reset the demo back to its original sample data. This deletes all clients, transactions and announcements you have created in this browser.</p>
+              <button class="btn btn-danger" id="btn-reset-data">↺ Reset demo data</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Add client -->
+  <div class="modal-overlay" id="modal-client">
+    <div class="modal">
+      <div class="modal-head"><h3>Add New Client</h3><button class="modal-close" data-close="modal-client">×</button></div>
+      <form id="client-form" novalidate>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="c-name">Full name *</label>
+              <input class="input" id="c-name" placeholder="e.g. Jane Mary Wanjiru" required>
+            </div>
+            <div class="field">
+              <label for="c-email">Email address *</label>
+              <input class="input" type="email" id="c-email" placeholder="client@example.com" required>
+            </div>
+            <div class="field">
+              <label for="c-phone">Phone</label>
+              <input class="input" id="c-phone" placeholder="+44 7700 900000">
+            </div>
+            <div class="field">
+              <label for="c-country">Country</label>
+              <select class="select" id="c-country"></select>
+            </div>
+            <div class="field">
+              <label for="c-password">Set password <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+              <input class="input" type="password" id="c-password" autocomplete="new-password" placeholder="Or let client set it via invite link">
+            </div>
+            <div class="field">
+              <label for="c-opening-credit">Opening credit (USD) <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+              <input class="input" type="number" id="c-opening-credit" min="0" step="0.01" placeholder="0.00">
+            </div>
+            <div class="field">
+              <label for="c-credit-note">Credit description</label>
+              <input class="input" id="c-credit-note" placeholder="e.g. Opening deposit">
+            </div>
+            <div class="field full">
+              <label for="c-note">Internal note</label>
+              <input class="input" id="c-note" placeholder="Reference, KYC notes, etc.">
+            </div>
+          </div>
+          <div class="error-text" id="client-form-error"></div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-outline" type="button" data-close="modal-client">Cancel</button>
+          <button class="btn btn-gold" type="submit">Create Client &amp; Invite Link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Credit client -->
+  <div class="modal-overlay" id="modal-credit">
+    <div class="modal">
+      <div class="modal-head"><h3>Credit Client Account (USD)</h3><button class="modal-close" data-close="modal-credit">×</button></div>
+      <form id="credit-form" novalidate>
+        <div class="modal-body">
+          <div class="field">
+            <label for="credit-client">Client</label>
+            <select class="select" id="credit-client" required></select>
+          </div>
+          <div class="field">
+            <label for="credit-amount">Amount (USD) *</label>
+            <input class="input" type="number" id="credit-amount" min="0.01" step="0.01" placeholder="0.00" required>
+          </div>
+          <div class="field">
+            <label for="credit-note">Description</label>
+            <input class="input" id="credit-note" placeholder="e.g. Salary credit, transfer from supplier…">
+          </div>
+          <div class="error-text" id="credit-form-error"></div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-outline" type="button" data-close="modal-credit">Cancel</button>
+          <button class="btn btn-gold" type="submit">Credit Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Invite link -->
+  <div class="modal-overlay" id="modal-invite">
+    <div class="modal">
+      <div class="modal-head"><h3>Client Invite Link</h3><button class="modal-close" data-close="modal-invite">×</button></div>
+      <div class="modal-body">
+        <p style="font-size:14px;color:var(--muted);margin-bottom:14px">
+          Send this link to <strong id="invite-client-name" style="color:var(--navy-800)"></strong>
+          at <strong id="invite-client-email" style="color:var(--navy-800)"></strong>.
+          They open it and set their own password to activate their portal.
+          The link is single-use and expires in 7 days.
+        </p>
+        <div class="copy-row">
+          <input class="input" id="invite-link" readonly>
+          <button class="btn btn-navy" id="btn-copy-invite" type="button">Copy</button>
+        </div>
+        <div class="hint" style="margin-top:10px">In a live deployment you would email this link. For this demo you can paste it into the same browser (or send it to a colleague testing on the same device).</div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-gold" type="button" data-close="modal-invite">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Client detail -->
+  <div class="modal-overlay" id="modal-detail">
+    <div class="modal wide">
+      <div class="modal-head"><h3 id="detail-title">Client</h3><button class="modal-close" data-close="modal-detail">×</button></div>
+      <div class="modal-body" id="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Reset password (admin sets for client) -->
+  <div class="modal-overlay" id="modal-password">
+    <div class="modal">
+      <div class="modal-head"><h3>Reset Client Password</h3><button class="modal-close" data-close="modal-password">×</button></div>
+      <form id="password-form" novalidate>
+        <div class="modal-body">
+          <p class="hint" style="margin-bottom:14px">Setting a new password manually will deactivate this client's invite link.</p>
+          <div class="field">
+            <label for="pw-client-label">Client</label>
+            <input class="input" id="pw-client-label" readonly>
+          </div>
+          <div class="field">
+            <label for="pw-new">New password *</label>
+            <input class="input" type="password" id="pw-new" autocomplete="new-password" placeholder="Minimum 6 characters" required>
+          </div>
+          <div class="error-text" id="password-form-error"></div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-outline" type="button" data-close="modal-password">Cancel</button>
+          <button class="btn btn-gold" type="submit">Set Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toasts"></div>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>
